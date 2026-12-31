@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TravelGo – Travel Booking Website</title>
+<meta name="claude:search" content="A travel planning and booking website demo. Visitors explore destinations, compare holiday packages in rupees, estimate trip costs, and save trips in their own browser. Illustrated, responsive, with light and dark themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="#home">Travel<span>Go</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#packages">Packages</a>
+      <a href="#booking">Booking</a>
+      <a href="#my-trips">My Trips <b id="trip-count" class="badge">0</b></a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<p id="storage-note" class="notice wrap" role="alert" hidden></p>
+
+<main id="main" tabindex="-1">
+
+  <!-- HOME -->
+  <section class="view" id="view-home" aria-labelledby="h-home">
+    <div class="hero">
+      <div class="hero-art" data-scene="beach" aria-hidden="true"></div>
+      <div class="wrap hero-body">
+        <h1 id="h-home" tabindex="-1">Plan the trip before you pack the bag.</h1>
+        <p>TravelGo helps you find a destination, compare packages and see what the whole trip is likely to cost.</p>
+        <form id="quick-form" class="planner">
+          <label>Destination <select id="q-dest"></select></label>
+          <label>Days <input id="q-days" type="number" min="1" max="30" value="3" required></label>
+          <label>Travellers <input id="q-people" type="number" min="1" max="20" value="2" required></label>
+          <button class="btn accent" type="submit">Estimate my trip</button>
+        </form>
+      </div>
+    </div>
+    <div class="wrap block">
+      <div class="head-row"><h2>Featured destinations</h2><a href="#destinations">See all destinations</a></div>
+      <div id="featured" class="grid four"></div>
+    </div>
+    <div class="wrap block">
+      <h2>Why plan with TravelGo</h2>
+      <ul class="values">
+        <li><h3>Costs up front</h3><p>Stay, travel, food and activities are added up as you type.</p></li>
+        <li><h3>Fair comparisons</h3><p>Put up to three packages side by side, facility by facility.</p></li>
+        <li><h3>Your trips, kept</h3><p>Saved trips stay in this browser, ready to edit or delete.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section class="view wrap" id="view-destinations" aria-labelledby="h-dest" hidden>
+    <h1 id="h-dest" tabindex="-1">Destinations</h1>
+    <form id="filters" class="filters" role="search">
+      <label>Search by name <input id="f-search" type="search" placeholder="e.g. Kerala" autocomplete="off"></label>
+      <label>Country <select id="f-country"><option value="">All countries</option></select></label>
+      <label>Location type <select id="f-type"><option value="">All types</option></select></label>
+      <label>Budget per person <select id="f-budget">
+        <option value="">Any budget</option><option value="10000">Up to ₹10,000</option>
+        <option value="20000">Up to ₹20,000</option><option value="50000">Up to ₹50,000</option></select></label>
+      <button class="btn ghost" type="reset">Clear filters</button>
+    </form>
+    <p id="result-count" class="muted" role="status"></p>
+    <div id="dest-grid" class="grid three"></div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="view wrap" id="view-packages" aria-labelledby="h-pack" hidden>
+    <h1 id="h-pack" tabindex="-1">Travel packages</h1>
+    <p class="muted">Listings and per-person prices from MakeMyTrip, checked 30 December 2026. Prices change with date and departure city, so confirm on the listing. TravelGo is not affiliated with MakeMyTrip. Tick up to three packages to compare them.</p>
+    <label class="inline">Destination <select id="p-dest"><option value="">All destinations</option></select></label>
+    <div id="pack-grid" class="grid three"></div>
+    <section id="compare" aria-labelledby="h-compare">
+      <div class="head-row"><h2 id="h-compare">Side-by-side comparison</h2>
+        <button id="compare-clear" class="btn ghost" type="button">Clear comparison</button></div>
+      <p id="compare-status" class="muted" role="status"></p>
+      <div id="compare-table"></div>
+    </section>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="view wrap" id="view-booking" aria-labelledby="h-book" hidden>
+    <h1 id="h-book" tabindex="-1">Book a trip</h1>
+    <p class="muted">Saving a request stores it in this browser only. Nothing is sent or charged.</p>
+    <div class="booking">
+      <form id="booking-form" novalidate>
+        <p id="edit-banner" class="notice" hidden></p>
+        <fieldset><legend>Your trip</legend>
+          <label class="full">Full name <input id="name" name="name" autocomplete="name" maxlength="80"><small class="err" id="err-name"></small></label>
+          <label>Destination <select id="destination" name="destination"></select><small class="err" id="err-destination"></small></label>
+          <label>Travel date <input id="date" name="date" type="date"><small class="err" id="err-date"></small></label>
+          <label>Number of days <input id="days" name="days" type="number" min="1" max="30" inputmode="numeric"><small class="err" id="err-days"></small></label>
+          <label>Number of people <input id="people" name="people" type="number" min="1" max="20" inputmode="numeric"><small class="err" id="err-people"></small></label>
+          <label class="full">Total budget (₹) <input id="budget" name="budget" type="number" min="1000" step="500" inputmode="numeric"><small class="err" id="err-budget"></small></label>
+        </fieldset>
+        <fieldset><legend>Trip cost calculator</legend>
+          <label>Accommodation <select id="stay" name="stay"></select></label>
+          <label>Transportation <select id="transport" name="transport"></select></label>
+          <label>Food <select id="food" name="food"></select></label>
+          <label>Activities <select id="activity" name="activity"></select></label>
+        </fieldset>
+        <div class="actions">
+          <button id="submit-btn" class="btn accent" type="submit">Save booking request</button>
+          <button id="cancel-edit" class="btn ghost" type="button" hidden>Cancel editing</button>
+        </div>
+      </form>
+      <aside class="ticket" aria-labelledby="h-summary">
+        <h2 id="h-summary">Trip summary</h2>
+        <div id="summary"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- MY TRIPS -->
+  <section class="view wrap" id="view-my-trips" aria-labelledby="h-trips" hidden>
+    <h1 id="h-trips" tabindex="-1">My trips</h1>
+    <div id="trip-list" class="trips"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="view wrap" id="view-contact" aria-labelledby="h-contact" hidden>
+    <h1 id="h-contact" tabindex="-1">Contact us</h1>
+    <div class="contact">
+      <form id="contact-form" novalidate>
+        <label>Your name <input id="c-name" autocomplete="name" maxlength="80"><small class="err" id="err-c-name"></small></label>
+        <label>Email <input id="c-email" type="email" autocomplete="email"><small class="err" id="err-c-email"></small></label>
+        <label>Message <textarea id="c-message" rows="6" maxlength="1000"></textarea><small class="err" id="err-c-message"></small></label>
+        <button class="btn accent" type="submit">Check message</button>
+        <p id="contact-status" role="status"></p>
+      </form>
+      <address class="card pad">
+        <h2>Support</h2>
+        <dl>
+          <dt>Email</dt><dd>[TBD_SOURCE]</dd>
+          <dt>Phone</dt><dd>[TBD_SOURCE]</dd>
+          <dt>Office address</dt><dd>[TBD_SOURCE]</dd>
+        </dl>
+      </address>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <strong>TravelGo</strong>
+    <nav aria-label="Footer"><a href="#destinations">Destinations</a><a href="#packages">Packages</a><a href="#booking">Booking</a><a href="#contact">Contact</a></nav>
+    <small>Demo website. Package prices were taken from MakeMyTrip on 30 December 2026 and are not live. Calculator rates are samples.</small>
+  </div>
+</footer>
+
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="notice">TravelGo needs JavaScript turned on.</p></noscript>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
